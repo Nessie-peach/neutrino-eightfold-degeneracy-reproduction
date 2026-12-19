@@ -15,7 +15,7 @@
 | 解析公式与数值解适用域（Appendix，p.26–27） | 常密度解析式与 PREM 数值积分在 `L ≲ 4000 km` 符合很好，`L ≳ 5000 km` 时明显失效 | PREM Fig. 11 型对照最大差 `5.17×10⁻⁴`（`L ≤ 4000 km`）、`1.07×10⁻³`（`4000–5000 km`）、`1.03×10⁻²`（`> 5000 km`）；24 点历史 Fig. 2 参数最大差 `1.264116×10⁻⁴`；原文二阶式在 `Eν ∈ [0.5,20] GeV`、`L ∈ [100,4000] km` 的 200×200 网格（Table IV 平均密度）最大差 `2.543×10⁻²`（50×50 为 `2.505×10⁻²`，11.93% 格点超 `5×10⁻⁴`），来源为 `αΔ ≈ 0.51` 处二阶截断 | 支持原文适用域判断，并补充全矩形定量诊断 |
 | Table IV 平均密度与 PREM（p.28） | Table IV 给出各基线平均电子密度 `η = Y_e ρ`，供解析式使用 | PREM 弦平均与 Table IV 33 节点比值均值 `1.012093`，取统一有效 `Y_e = 0.494026` 后最大相对差 `2.52×10⁻⁴`；400 层与 1600 层概率最大差 `3.84×10⁻⁷`；1600 层与 DOP853 ODE 的 `P_μe` 最大差 `1.76×10⁻⁷`（3×3 概率矩阵 `1.93×10⁻⁷`） | 一致 |
 | 本文补充：1–2 太阳–物质重求和全矩形验收（原文二阶式之外） | 原文仅给出二阶截断解析式，未包含此重求和项 | 对 1–2 太阳–物质子块精确对角化并保留完整一阶 `s₁₃` 耦合（规范 05；无 `s₁₃²` 修正），200×200 网格最大差 `3.516621×10⁻⁴`（固定四 δ）/ `3.669098×10⁻⁴`（连续 δ），`0/40000` 格点超 `5×10⁻⁴`；相对误差（`P_exact ≥ 10⁻³`）最大 `6.09% / 5.12%` | 通过（本仓库验收口径，非原文图） |
-| 原文实验配置判据（p.1 摘要、p.23） | 超束实验基线至少约 1290–2000 km（如 Fermilab–Homestake 1290 km）、窄带束能量调在第一振荡极大，可解除除 `(θ₂₃, π/2−θ₂₃)` 与残留 `(δ, π−δ)` 外的简并；第二测量可消去 `(δ, π−δ)` | 本仓库复现概率公式、Fig. 2–4、简并反解、八解见证与参数扫描；**未进行实验能谱/事件率/χ² 拟合或基线优化扫描，未独立验证 1290 km 配置判据** | 未覆盖（程序范围外） |
+| 原文实验配置判据（p.1 摘要、p.13–17、p.19、p.23） | 超束实验基线至少约 1290–2000 km（如 Fermilab–Homestake 1290 km）、窄带束能量调在第一振荡极大（`Δ = π/2`），可解除除 `(θ₂₃, π/2−θ₂₃)` 与残留 `(δ, π−δ)` 外的简并；第二测量取 `Δ₂ = π` 可消去 `(δ, π−δ)`；`Δ = 3π/2` 无效 | 按原文 Eq. (30) 与 Table IV 平均密度复现 Fig. 5 阈值：`L = 1290 km` 得 `q_min = 0.00935`（`δm²₂₁ = 5×10⁻⁵`）/ `0.03738`（`10⁻⁴`），对应原文 `>0.01 / >0.04`；`L = 2600 km` 得 `0.00182 / 0.00726`，对应 `0.002 / 0.008`；`q = 0.01` 所需 `L_min = 1259 km / 2259 km`，支持原文 `1290 km` 仅勉强足够及 `10⁻⁴` 时需 `>2000 km`。`Δ = π/2` 的 Table II 能量 5/7 格与 Eq. (6) 符合到两位小数，`2100 / 2600 km` 两格比 Eq. (6) 高约 `0.5%`。Scenario A 第二测量 `Δ₂ = π` 对 `δ = π/4` 与 `3π/4` 的解析分离 `2.70×10⁻³`（精确 `2.79×10⁻³`），第一测量解析差 `1.7×10⁻¹⁸`（精确 `7.2×10⁻⁵`）。**原文内部数值不一致**：`Δ = 3π/2` 时 Eq. (30) 最小 `q_min = 0.242`（`5×10⁻⁵`，与原文约 `0.25` 一致），按 Fig. 5 缩放到 `δm²₂₁ = 10⁻⁴` 得 `0.967`，与 p.16 文字中的 `0.06` 不一致；p.16 的 `δm²₃₂` 按上下文应指 `δm²₂₁` | 判据、阈值与第二测量机制一致；两处原文内部数值不一致如实记录，未调参；仍为概率层面，未作事件率/`χ²` 或束谱拟合 |
 
 ### 原文 Fig. 2：内禀 `(δ, θ₁₃)` 简并
 
@@ -35,11 +35,17 @@
 
 图 3：对应原文 Fig. 4（PDF 第 13 页）。`L = 1290 km`，`η = 1.5122409`；三面板分别为 (a) `Eν = 2.086 GeV`（`Δ = 3π/4`）、(b) `3.129 GeV`（`Δ = π/2`）、(c) `1.564 GeV`（`Δ = π`）。低/高八分圆分别取印刷值 `sin θ₂₃ = 0.585 / 0.811`，对应 `sin²2θ₂₃ = 0.9`；三面板中高八分圆曲线分别取 `q = 0.00107 / 0.0055 / 0.013`，低八分圆取 `q = 0.01`。曲线线型与坐标同图 1。
 
+### 原文 Fig. 5 与 Scenario A 第二测量判据
+
+![复现原文 Fig. 5 阈值曲线与 Scenario A 第二测量](figures/fig5_configuration.svg)
+
+图 4：左面板为原文 Fig. 5（PDF 第 15 页）的 Eq. (30) 阈值曲线复现，纵轴按原文缩放为 `(sin²2θ₁₃)(5×10⁻⁵ eV²/δm²₂₁)²`，实线 `Δ = π/2`、虚线 `Δ = 3π/2`，曲线上数字为对应的 `Eν`（GeV）；使用 Table IV 平均密度 `η(L)`、`|δm²₃₁| = 3×10⁻³ eV²`、`sin²2θ₁₂ = 0.8`、`sin²2θ₂₃ = 1`。右面板为 Scenario A 第二测量（`L = 1290 km`、`E₂ = 1.564 GeV` 即 `Δ₂ = π`、`q = 0.01`、NO、`θ₂₃ = π/4`）的解析与精确概率：解析式的 `sin δ` 项为零（`δ ↔ 2π−δ` 不变），`δ = π/4` 与 `π−δ = 3π/4` 被分开；实线/虚线为解析 `P(νμ→νe)` / `P(ν̄μ→ν̄e)`，点线为独立 3×3 精确对角化。
+
 ### 解析公式适用域与 1–2 重求和误差图
 
 ![规范 05 的 200×200 全矩形误差图](figures/resummation_residual_map.svg)
 
-图 4：规范 05（1–2 太阳–物质重求和）在 `Eν ∈ [0.5,20] GeV`、`L ∈ [100,4000] km` 的 200×200 网格上的最大绝对概率误差分布；取所有通道、NO/IO、ν/ν̄ 与连续 `δ` 的最大值。最大误差 `3.669098×10⁻⁴`，超 `5×10⁻⁴` 格点 `0/40000`。图中颜色分箱与最坏点位置由 `numerical/validate_resummation.py` 生成。
+图 5：规范 05（1–2 太阳–物质重求和）在 `Eν ∈ [0.5,20] GeV`、`L ∈ [100,4000] km` 的 200×200 网格上的最大绝对概率误差分布；取所有通道、NO/IO、ν/ν̄ 与连续 `δ` 的最大值。最大误差 `3.669098×10⁻⁴`，超 `5×10⁻⁴` 格点 `0/40000`。图中颜色分箱与最坏点位置由 `numerical/validate_resummation.py` 生成。
 
 ## 快速开始
 
@@ -52,7 +58,7 @@ pip install -r requirements.txt
 bash run_all.sh
 ```
 
-`run_all.sh` 依次运行预检、匹配条件与极限检查、数值/PREM/Fig. 2–4/重求和验证、简并反解与扫描，约 20–30 秒。等价的分步命令：
+`run_all.sh` 依次运行预检、匹配条件与极限检查、数值/PREM/Fig. 2–4/重求和验证/配置判据与 Fig. 5、简并反解与扫描，约 20–40 秒。等价的分步命令：
 
 ```bash
 python prechecks/check_classical_inputs.py
@@ -76,6 +82,7 @@ uv run --isolated --no-project --with numpy --with scipy bash run_all.sh
 | 路径 | 内容 |
 |---|---|
 | `figures/fig2.svg`、`fig3.svg`、`fig4.svg` | README 展示的原文 Fig. 2–4 复现九面板图（由 `numerical/make_figures.py` 生成） |
+| `figures/fig5_configuration.svg` | README 展示的 Fig. 5 阈值曲线与 Scenario A 第二测量图（由 `numerical/make_configuration_figure.py` 生成） |
 | `figures/resummation_residual_map.svg` | README 展示的规范 05 全矩形误差图（由 `numerical/validate_resummation.py` 生成） |
 | `prechecks/check_classical_inputs.py` | 原文 Fig. 2 的 24 点历史参数/相位核对（生成 `prechecks/classical_input_precheck.json`） |
 | `prechecks/check_eightfold_scope.py` | 四分支八解见证预检（生成 `prechecks/eightfold_scope_precheck.json`） |
@@ -89,7 +96,9 @@ uv run --isolated --no-project --with numpy --with scipy bash run_all.sh
 | `numerical/run_prem_validation.py` | Table IV 弦平均校准、PREM 层数收敛、RK45 ODE 对照、Fig. 11/15 型扫描 |
 | `numerical/make_figures.py` | 原文 Fig. 2–4 九面板曲线复现与 SVG/CSV 输出 |
 | `numerical/validate_resummation.py` | 规范 05 在 200×200 全网格与 30/50/80 网格上的绝对/相对误差、极限检查与残差图 |
-| `numerical/run_lane2.py` | 数值 lane 一键入口（依次运行上述五个验证模块并打印 `LANE2_SUMMARY`） |
+| `numerical/validate_configuration.py` | 原文 Eq. (30)/Fig. 5 阈值、Table II 能量与 Scenario A 第二测量判据的复现（生成 `configuration_criteria.json` 与 `configuration_threshold_curves.csv`） |
+| `numerical/make_configuration_figure.py` | 由 `configuration_criteria.json` 生成 Fig. 5 阈值曲线与第二测量 SVG |
+| `numerical/run_lane2.py` | 数值 lane 一键入口（依次运行上述数值验证、配置判据与图生成模块并打印 `LANE2_SUMMARY`） |
 | `scan/physics.py` | 简并反解使用的历史常数、解析公式、独立精确对角化与密度表 |
 | `scan/inversion.py` | 四分支解析反解（SVD + 二次方程）、精确有界求根、多起点检验与去重 |
 | `scan/panels.py` | Fig. 2–4 九面板目标/伙伴分支与曲线生成 |
@@ -104,6 +113,7 @@ uv run --isolated --no-project --with numpy --with scipy bash run_all.sh
 2. **精确数值参照**：对味基哈密顿量做独立 3×3 厄米对角化，`S = W diag(exp(−i 2×1.27 L/E λ)) W†`，`P(ν_μ→ν_e) = |S_{eμ}|²`；分层 PREM 传播为各层常密度传播矩阵的乘积。
 3. **1–2 太阳–物质重求和（规范 05）**：对 1–2 子块精确对角化（`Δ_λ = √[(Â_eff − α cos2θ₁₂)² + α² sin²2θ₁₂]` 等），保留完整一阶 `s₁₃` 耦合（含 `O(α s₁₃)` 项与终态相位 `J± = exp(−i(λ±+h)Δ) 2Δ sinc((λ±−h)Δ/π)`），不加 `s₁₃²` 对角/二阶振幅修正。
 4. **简并反解与扫描**：固定分支 `(ordering, θ₂₃)` 后，Eqs. (9)–(16) 对 `(z,u,v) = (x², x cosδ, x sinδ)` 为线性方程组；SVD 参数化后代入 `u²+v²=z` 得二次方程，最多两个解析根；再用独立精确对角化目标做有界 `least_squares` + 无约束 `hybr` 求根，并以多起点网格检查补漏，按 `|Δq| ≤ 10⁻⁶` 且圆周角距 `≤ 10⁻⁶` 去重。
+5. **实验配置判据（概率层面）**：按原文 Eq. (30) `x > 2 y g/(f − f̄)`（`Δ = (n−1/2)π`）与 Table IV 平均密度计算 `sgn(δm²₃₁)` 不重叠阈值，复现 Fig. 5；按 Eq. (6) 计算 `Δ = π/2` 的束流能量并比对 Table II；在 Scenario A 第二测量取 `Δ₂ = π`，此时解析概率的 `sin δ` 项消失、只剩 `cos δ` 项，从而把 `(δ, π−δ)` 分开，并与独立 3×3 精确对角化对照。
 
 ## 输出文件
 
@@ -114,6 +124,7 @@ uv run --isolated --no-project --with numpy --with scipy bash run_all.sh
 - `numerical/results/prem_validation.json`、`prem_fig11_curves.csv`、`prem_fig15_profiles.csv`：PREM 校准、层数收敛与 ODE 对照；
 - `numerical/results/fig2_4_reproduction.json`、`fig2_4_curves.csv`、`figures/fig2.svg`、`fig3.svg`、`fig4.svg`：Fig. 2–4 九面板复现；
 - `numerical/results/resummation_validation.json`、`resummation_error_summary.csv`、`resummation_error_by_channel_delta.csv`、`resummation_residual_map_200x200.csv`、`figures/resummation_residual_map.svg`：规范 05 全矩形误差与极限检查；
+- `numerical/results/configuration_criteria.json`、`configuration_threshold_curves.csv`：Eq. (30)/Fig. 5 阈值、Table II 能量、Scenario A 第二测量判据与 `figures/fig5_configuration.svg`；
 - `scan/results/summary.json`、`eightfold_witness.json/.md`、`degeneracy_pairs.json/.md`、`scan_statistics.json/.md`、`degeneracy_curves.csv`：三类简并九面板、八解见证与参数扫描。
 
 ## 适用范围与限制
@@ -122,7 +133,7 @@ uv run --isolated --no-project --with numpy --with scipy bash run_all.sh
 - 原文二阶公式在完整矩形的低能长基线端存在 `αΔ ≈ 0.5` 的截断误差；程序同时给出域内误差图与规范 05 重求和的对比，规范 05 未包含 `s₁₃²` 二阶修正。
 - 常密度与 PREM 分层差异单独报告；主验收的 `5×10⁻⁴` 针对 Table IV 平均密度网格，不将常数密度近似外推到 `L ≳ 4000–5000 km` 的 PREM 结果。
 - 简并扫描限定在原文历史小角域 `0 < q < 0.1` 与项目声明的 `L/E`、密度参数；精确求根采用解析种子加多起点网格检验，结果为该声明域内的数值结果。
-- 本仓库复现论文的理论/数值部分（概率公式、Fig. 2–4、简并反解与扫描），不包含论文的实验配置优化（如 1290 km 基线判据）扫描与事件率拟合。
+- 实验配置判据在原文的概率层面复现：Eq. (30) 基于常数密度近似解析式与 Table IV 平均密度，`Δ₂ = π` 检验使用解析公式与独立 3×3 精确对角化，样本验证取 `L = 1290 km`、`q = 0.01`、`θ₂₃ = π/4`；不包含实验能谱、事件率、探测器响应、系统误差或 `χ²` 拟合，也未超出原文进行基线优化。`(θ₂₃, π/2−θ₂₃)` 残留歧义沿用原文 Fig. 4 的复现与 `νe→ντ` 的定性讨论，未模拟 neutrino factory。
 
 ## 数据与文献
 
