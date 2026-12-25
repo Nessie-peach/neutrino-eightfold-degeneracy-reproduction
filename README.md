@@ -1,5 +1,7 @@
 # 中微子八重简并论文复现程序
 
+论文复现之外的拓展内容位于子仓库 [extensions/](https://github.com/Nessie-peach/neutrino-eightfold-degeneracy-extensions)。
+
 > **由于缺少实验数据，因此无法复现实验能谱、事件率、探测器响应、系统误差与 χ² 拟合。** 原文只给出概率层面的配置判据，未提供束流通量、截面、探测器响应与协方差输入；本次文献检索也未找到与原文 2002 年超级束配置对应的公开数据集（现有公开产物来自其他实验或为简化模拟配置）。
 
 复现目标：V. Barger, D. Marfatia, K. Whisnant, *Breaking Eight-fold Degeneracies in Neutrino CP Violation, Mixing, and Mass Hierarchy*, Phys. Rev. D 65, 073023 (2002), [arXiv:hep-ph/0112119](https://arxiv.org/abs/hep-ph/0112119)。
